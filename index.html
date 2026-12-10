@@ -71,6 +71,62 @@
             font-size: 22px;
         }
         
+        .tabela-scroll {
+            overflow-x: auto;
+        }
+
+        .tabela-scroll table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fff;
+        }
+
+        th {
+            background: #8bab22;
+            color: #fff;
+            
+        }
+
+        td, th {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        footer {
+            background: #26311a;
+            color: #fff;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            background: rgba(0, 0, 0, 0.75);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 20;
+            inset: 0;
+        }
+
+        .modal.aberto {
+            display: flex;
+        }
+
+        .modal-card {
+            position: relative;
+            background: #fff;
+            border-radius: 15px;
+            padding: 35px;
+            width: 420px;
+            max-width: 100%;
+        }
+
+        #fechar {
+            position: absolute;
+        }
     </style>
 </head>
 <body>
@@ -92,16 +148,53 @@
     </header>
 
         <main>
-            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas in lacus lorem. Sed consequat rutrum metus, id dignissim velit auctor et. Ut luctus sapien ut sapien dictum, id dignissim erat cursus. Duis scelerisque, nisl id vestibulum tempus, lectus tortor consectetur lorem, sed ullamcorper ante sem sed libero. Quisque lacinia scelerisque turpis in blandit. Integer iaculis, nisl ut bibendum tempor, sapien purus pretium nulla, at varius est metus et ante. Etiam nec dapibus augue, sed efficitur erat. Morbi non ipsum eu lacus rutrum consectetur. Integer porttitor lobortis nulla. Sed eros ex, pulvinar et posuere a, rutrum ut sem. In elementum tellus tempor magna porttitor convallis. Nullam accumsan non tortor nec euismod. Sed mattis dolor dictum eros aliquet, eu condimentum mauris imperdiet. Cras ullamcorper quis est non vehicula.
+            <section id="classificacao">
+                <h2>Classificação Geral</h2>
+                <p>Clica num ciclista para ver seus detalhes</p>
+                <div class="tabela-scroll">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Pos.</th>
+                                <th>Ciclista</th>
+                                <th>Equipa</th>
+                                <th>Tempo</th>
+                            </tr>
+                        </thead>
+                        <tbody id="listaCiclistas">
+                            
+                        </tbody>
+                    </table>
+                </div>
+            </section>
 
-Etiam a molestie ex. Phasellus vel aliquam nisi. Fusce et ullamcorper augue, vitae dapibus mauris. Vestibulum mauris dolor, fermentum interdum mauris ut, efficitur convallis turpis. Mauris nec ultrices dolor. Donec eget tortor eu dolor viverra maximus et sit amet lorem. Aenean nec magna sit amet metus lobortis efficitur nec in nulla. Donec orci neque, pharetra at rutrum et, accumsan ut arcu. Nulla facilisi. Suspendisse pharetra est vitae arcu mattis, hendrerit blandit urna faucibus. Fusce et rutrum tortor, eget porta turpis. Donec euismod justo quis neque suscipit, id porttitor felis laoreet. Fusce lobortis mollis nisi eu tempor. Donec eget justo sodales, porttitor ante eget, pulvinar ante. Aliquam convallis molestie mauris, ac congue lacus suscipit quis.
+            <section id="graficos">
 
-Cras cursus dapibus lorem, vel lacinia ex congue ut. Vestibulum ut ipsum odio. Mauris est felis, ultrices at erat eu, porttitor scelerisque felis. Integer mauris eros, commodo in aliquam ut, fringilla eget nisi. Aenean vel nibh elit. Suspendisse bibendum nulla nec dolor euismod, at lacinia massa pretium. In tristique semper justo, et hendrerit risus finibus ut. Mauris mattis iaculis dolor et placerat. Fusce luctus nec diam vitae facilisis.</p>
+            </section>
         </main>
+
+        <footer>
+            Projeto HTML, CSS e JS - 2027
+        </footer>
+<!--adicionar o modal ciclista-->
+        <div id="modal" class="modal">
+            <div class="modal-card">
+                <button id="fechar">x</button>
+
+                <h2 id="modalNome">Nome da ciclista</h2>
+                <p id="modalEquipa"></p>
+                <p id="modalTempo"></p>
+                <p id="modalPercentagem"></p>
+
+            </div>
+        </div>
 
     <script>
         /*Aqui vem o nosso js*/
         const navbar = document.getElementById("navbar");
+        //apanhar o modal do html
+        //para quando clicar numa linha da tabela o mostrar ao user
+        const
 
         window.addEventListener("scroll", function () {
             if(window.scrollY > 50) {
@@ -110,6 +203,56 @@ Cras cursus dapibus lorem, vel lacinia ex congue ut. Vestibulum ut ipsum odio. M
                 navbar.classList.remove("pequena");
             }
 
+        });
+
+        //criar uma estrutura de dados para armazenar os ciclistas
+        const ciclistas = [
+        {"nome": "M", "equipa": "Team 1", "tempo": "20h 15m 30s", "percentagem": 92},
+        {"nome": "T", "equipa": "Team 2", "tempo": "21h 15m 30s", "percentagem": 82}
+        ];
+        //add novo ciclista ao array
+        ciclistas.push({"nome": "A", "equipa": "Team 3", "tempo": "22h 15m 30s", "percentagem": 72})
+
+        console.log(ciclistas);
+        //add os ciclistas à tabela usando o DOM e JS
+        //1 apanhar o elemento html para acrescentar os cicistas
+        const listaCiclistas = document.getElementById("listaCiclistas");
+
+        ciclistas.forEach(function (ciclista, index) {
+            console.log(ciclista);
+            console.log(index);
+
+            //criar uma linha da tabela
+            const linha = document.createElement("tr");
+
+            //criar colunas
+            const colunaPosicao = `<td>${index + 1}</td>`;
+            const colunaNome =  `<td>${ciclista.nome}</td>`;
+            const colunaEquipa = `<td>${ciclista.equipa}<td>`;
+            const colunaTempo = `<td>${ciclista.tempo}<td>`;  
+
+            linha.innerHTML = colunaPosicao + colunaNome + colunaEquipa + colunaTempo;
+
+            linha,addEventListener("click", function() {
+                const nome = ciclistas[index].nome;
+
+                abrirModal(index);
+
+            });
+
+            //adicionar a linha ao tbody
+            listaCiclistas.appendChild(linha);
+        });
+
+        function abrirModal(index) {
+            console.log("Abrir modal para o ciclista:" + index);
+
+            modal.classList.add("aberto");
+            console.log(modal.classList);
+        }
+
+        document.getElementById("fechar").addEventListener("click", function() {
+            modal.classList.remove("aberto");
         });
     </script>
 </body>
