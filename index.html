@@ -1,259 +1,272 @@
 <!DOCTYPE html>
 <html lang="pt">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tour Femmes - Classificação</title>
-    <style>
-        /*Aqui vem o css*/
-        * {
-            box-sizing: border-box;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tour Femmes - Classificação</title>
+  <style>
+    /* Aqui vem o css */ 
+    * {
+      box-sizing: border-box;
+    }
 
-        html {
-            scroll-behavior: smooth;
-        }
+    html {
+      scroll-behavior: smooth;
+    }
 
-        body {
-            margin: 0;
-            font-family: Arial, Helvetica, sans-serif;
-            color: #222;
-            background-color: #f7f8f1;
-        }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #222;
+      background: #f7f8f1;
+    }
 
-        nav {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            height: 90px;
-            background: #263111;
-            color: #ffff;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0 8%;
-            transition: height 0.4s;
-            z-index: 10px;
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      height: 90px;
+      background: #26311a;
+      color: #FFF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 8%;
+      transition: height 0.4s;
+      z-index: 10px;
+    }
 
-        }
+    nav.pequena {
+      height: 55px;
+      background: #222;
+    }
 
-        nav.pequena {
-            height: 55px;
-        }
+    nav a {
+      color: #FFF;
+      text-decoration: none;
+      margin-left: 20px;
+    }
 
-        nav a {
-            color: #ffff;
-            text-decoration: none;
-            margin-left: 20px;
+    nav .logo {
+      font-weight: bold;
+      color: #c8e477;
+    }
 
-        }
+    .hero {
+      height: 100vh;
+      background: linear-gradient(135deg, #d6e692, #FFF);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 25px;
+    }
 
-        nav .logo {
-            font-weight: bold;
-            color: #c8e477;
-        }
+    header h1 {
+      font-size: clamp(36px, 7vw, 80px);
+    }
 
-        .hero {
-            height: 100vh;
-            background: linear-gradient(135deg, #d6e692, #fff);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 25px;
-        }
+    header p {
+      font-size: 22px;
+    }
 
-        header h1 {
-            font-size: clamp(36px, 7vw, 80px);
-        }
+    .tabela-scroll {
+      overflow-x: auto;
+    }
 
-        header p {
-            font-size: 22px;
-        }
-        
-        .tabela-scroll {
-            overflow-x: auto;
-        }
+    .tabela-scroll table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #FFF;
+    }
 
-        .tabela-scroll table {
-            width: 100%;
-            border-collapse: collapse;
-            background: #fff;
-        }
+    th {
+      background: #8bae22;
+      color: #FFF;
+    }
 
-        th {
-            background: #8bab22;
-            color: #fff;
-            
-        }
+    td, th {
+      padding: 15px;
+      text-align: left;
+      border-bottom: 1px solid #ddd;
+    }
 
-        td, th {
-            padding: 15px;
-            text-align: left;
-            border-bottom: 1px solid #ddd;
-        }
+    footer {
+      background: #26311a;
+      color: #FFF;
+      text-align: center;
+      padding: 40px;
+    }
 
-        footer {
-            background: #26311a;
-            color: #fff;
-            text-align: center;
-            padding: 40px;
-        }
+    .modal {
+      display: none;
+      position: fixed;
+      background: rgba(0, 0, 0, 0.75);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 20;
+      inset: 0;
+    }
 
-        .modal {
-            display: none;
-            position: fixed;
-            background: rgba(0, 0, 0, 0.75);
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-            z-index: 20;
-            inset: 0;
-        }
+    .modal.aberto {
+      display: flex;
+    }
 
-        .modal.aberto {
-            display: flex;
-        }
+    .modal-card {
+      position: relative;
+      background: #FFF;
+      border-radius: 15px;
+      padding: 35px;
+      width: 420px;
+      max-width: 100%;
+    }
 
-        .modal-card {
-            position: relative;
-            background: #fff;
-            border-radius: 15px;
-            padding: 35px;
-            width: 420px;
-            max-width: 100%;
-        }
+    #fechar {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+    }
 
-        #fechar {
-            position: absolute;
-        }
-    </style>
+
+  </style>
 </head>
 <body>
-    <nav id="navbar">
-        <div class="logo">LE TOUR FEMMES</div>
+  <nav id="navbar">
+    <div class="logo">LE TOUR FEMMES</div>
 
-        <div>
-            <a href="#classificacao">Classificação</a>
-            <a href="graficos">Gráficos</a>
-        </div>
-    </nav>
+    <div>
+      <a href="#classificacao">Classificação</a>
+      <a href="#graficos">Gráficos</a>
+    </div>
+  </nav>
+  
+  <header class="hero">
+    <div>
+      <h1>General Classification</h1>
+      <p>Classificação após a etapa 6</p>
+      <a href="#classificacao">Ver Classificação</a>
+    </div>
+  </header>
 
-    <header class="hero">
-        <div>
-            <h1>General Classification</h1>
-            <p>Classificação após a etapa<p>
-            <a href="classificacao">Ver Classificação</a>
-        </div>
-    </header>
+  <main>
+    <section id="classificacao">
+      <h2>Classificação Geral</h2>
+      <p>Clica num ciclista para ver seus detalhes</p>
+      <div class="tabela-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Pos.</th>
+              <th>Ciclista</th>
+              <th>Equipa</th>
+              <th>Tempo</th>
+            </tr>
+          </thead>
+          <tbody id="listaCiclistas">
+           
 
-        <main>
-            <section id="classificacao">
-                <h2>Classificação Geral</h2>
-                <p>Clica num ciclista para ver seus detalhes</p>
-                <div class="tabela-scroll">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Pos.</th>
-                                <th>Ciclista</th>
-                                <th>Equipa</th>
-                                <th>Tempo</th>
-                            </tr>
-                        </thead>
-                        <tbody id="listaCiclistas">
-                            
-                        </tbody>
-                    </table>
-                </div>
-            </section>
+          </tbody>
+            <!-- Adicione mais linhas conforme necessário -->
+        </table>
 
-            <section id="graficos">
+      </div>
+    </section>
 
-            </section>
-        </main>
+    <section id="graficos">
 
-        <footer>
-            Projeto HTML, CSS e JS - 2027
-        </footer>
-<!--adicionar o modal ciclista-->
-        <div id="modal" class="modal">
-            <div class="modal-card">
-                <button id="fechar">x</button>
+    </section>
+  </main>
 
-                <h2 id="modalNome">Nome da ciclista</h2>
-                <p id="modalEquipa"></p>
-                <p id="modalTempo"></p>
-                <p id="modalPercentagem"></p>
+  <footer>
+    Projeto HTML, CSS e JS - 2027
+  </footer>
 
-            </div>
-        </div>
+  <!-- Adicionar o Modal ciclista -->
+  <div id="modal" class="modal">
+    <div class="modal-card">
+      <button id="fechar">x</button>
 
-    <script>
-        /*Aqui vem o nosso js*/
-        const navbar = document.getElementById("navbar");
-        //apanhar o modal do html
-        //para quando clicar numa linha da tabela o mostrar ao user
-        const
+      <h2 id="modalNome">Nome da ciclista</h2>
+      <p id="modalPosicao"></p>
+      <p id="modalEquipa"></p>
+      <p id="modalTempo"></p>
+      <p id="modalPercentagem"></p>
+    </div>
+  </div>
 
-        window.addEventListener("scroll", function () {
-            if(window.scrollY > 50) {
-                navbar.classList.add("pequena");
-            } else {
-                navbar.classList.remove("pequena");
-            }
+  <script>
+    /* Aqui vem o nosso js */
+    const navbar = document.getElementById("navbar");
+    // Apanhar o modal do html
+    // Para quando clicar numa linha da tabela o mostrar ao user
+    const modal = document.getElementById("modal");
 
-        });
+    window.addEventListener("scroll", function() {
+      if(window.scrollY > 50) {
+        navbar.classList.add("pequena");
+      } else {
+        navbar.classList.remove("pequena");
+      }
+    });
 
-        //criar uma estrutura de dados para armazenar os ciclistas
-        const ciclistas = [
-        {"nome": "M", "equipa": "Team 1", "tempo": "20h 15m 30s", "percentagem": 92},
-        {"nome": "T", "equipa": "Team 2", "tempo": "21h 15m 30s", "percentagem": 82}
-        ];
-        //add novo ciclista ao array
-        ciclistas.push({"nome": "A", "equipa": "Team 3", "tempo": "22h 15m 30s", "percentagem": 72})
+    // Criar uma estrutura de dados para armazenar os ciclistas
+    const ciclistas = [
+      {"nome": "M", "equipa": "Team 1", "tempo": "20h 15m 30s", "percentagem": 92},
+      { "nome": "T", "equipa": "Team 2", "tempo": "21h 15m 30s", "percentagem": 82 },
+    ];
+    // adicionar um novo ciclista ao array
+    ciclistas.push({ "nome": "A", "equipa": "Team 3", "tempo": "22h 15m 30s", "percentagem": 72 });
+    
+    console.log(ciclistas);
+    // Adicionar os cliclistas à tabela usando o DOM em JS
+    // 1 apanhar o elemento html para acrescentar os ciclistas
+    const listaCiclistas = document.getElementById("listaCiclistas");
 
-        console.log(ciclistas);
-        //add os ciclistas à tabela usando o DOM e JS
-        //1 apanhar o elemento html para acrescentar os cicistas
-        const listaCiclistas = document.getElementById("listaCiclistas");
+    ciclistas.forEach(function(ciclista, index) {
+      console.log(ciclista);
+      console.log(index);
 
-        ciclistas.forEach(function (ciclista, index) {
-            console.log(ciclista);
-            console.log(index);
+      // criar uma linha da tabela
+      const linha = document.createElement("tr");
+      // Criar colunas
+      const colunaPosicao = `<td>${index + 1}</td>`;
+      const colunaNome = `<td>${ciclista.nome}</td>`;
+      const colunaEquipa = `<td>${ciclista.equipa}</td>`;
+      const colunaTempo = `<td>${ciclista.tempo}</td>`;
 
-            //criar uma linha da tabela
-            const linha = document.createElement("tr");
+      linha.innerHTML = colunaPosicao + colunaNome + colunaEquipa + colunaTempo;
 
-            //criar colunas
-            const colunaPosicao = `<td>${index + 1}</td>`;
-            const colunaNome =  `<td>${ciclista.nome}</td>`;
-            const colunaEquipa = `<td>${ciclista.equipa}<td>`;
-            const colunaTempo = `<td>${ciclista.tempo}<td>`;  
+      linha.addEventListener("click", function() {
+        const nome = ciclistas[index].nome;
+        
+        abrirModal(index);
 
-            linha.innerHTML = colunaPosicao + colunaNome + colunaEquipa + colunaTempo;
+      });
+      // adicionar a linha ao tbody
+      listaCiclistas.appendChild(linha);
 
-            linha,addEventListener("click", function() {
-                const nome = ciclistas[index].nome;
+    });
 
-                abrirModal(index);
+    function abrirModal(index) {
+      console.log("Abrir modal para o ciclista: " + index);
 
-            });
+      const ciclista = ciclistas[index];
+      console.log(ciclista);
+      modal.classList.add("aberto");
+      //set dos lados do modalNome
+      const modalNome = document.getElementById("modalNome");
+      modalNome.textContent = "Nome: " + ciclista.nome;
 
-            //adicionar a linha ao tbody
-            listaCiclistas.appendChild(linha);
-        });
+      const modalPosicao = document.getElementById("modalPosicao");
+      modalPosicao.textContent = "Posição: " + (index + 1);
+  
+    }
 
-        function abrirModal(index) {
-            console.log("Abrir modal para o ciclista:" + index);
+    document.getElementById("fechar").addEventListener("click", function() {
+      modal.classList.remove("aberto");
+    });
 
-            modal.classList.add("aberto");
-            console.log(modal.classList);
-        }
-
-        document.getElementById("fechar").addEventListener("click", function() {
-            modal.classList.remove("aberto");
-        });
-    </script>
+  </script>
 </body>
 </html>
